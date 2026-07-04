@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Quiz Helper — Options</title>
+  <style>
+    body { font: 14px/1.6 system-ui, sans-serif; max-width: 560px; margin: 40px auto; color: #111827; }
+    h1 { font-size: 18px; }
+    fieldset { border: 1px solid #d1d5db; border-radius: 8px; margin-bottom: 16px; padding: 12px 16px 16px; }
+    legend { font-weight: 600; padding: 0 6px; }
+    label { display: block; margin-top: 10px; font-weight: 500; }
+    input[type=text], input[type=password], select {
+      width: 100%; padding: 8px 10px; font-size: 14px;
+      border: 1px solid #d1d5db; border-radius: 6px; box-sizing: border-box; margin-top: 4px;
+    }
+    .radio-row label { display: inline; font-weight: 400; margin-right: 18px; }
+    button { margin-top: 14px; padding: 8px 18px; font-size: 14px; border: none; border-radius: 6px;
+             background: #1a56db; color: #fff; cursor: pointer; }
+    button.secondary { background: #6b7280; padding: 6px 12px; font-size: 13px; }
+    #status { margin-left: 10px; color: #059669; font-weight: 600; }
+    #test-result { margin-top: 8px; font-size: 13px; white-space: pre-wrap; }
+    .note { color: #6b7280; font-size: 12.5px; }
+    code { background: #f3f4f6; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+    pre { background: #f3f4f6; padding: 10px; border-radius: 6px; font-size: 12px; overflow-x: auto; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <h1>Quiz Helper — Options</h1>
+
+  <fieldset>
+    <legend>Provider</legend>
+    <div class="radio-row">
+      <label><input type="radio" name="provider" value="anthropic" /> Anthropic API (cloud)</label>
+      <label><input type="radio" name="provider" value="gemini" /> Google Gemini (cloud)</label>
+      <label><input type="radio" name="provider" value="ollama" /> Ollama (local)</label>
+    </div>
+  </fieldset>
+
+  <fieldset id="anthropic-box">
+    <legend>Anthropic</legend>
+    <label for="key">API key</label>
+    <input id="key" type="password" placeholder="sk-ant-..." autocomplete="off" />
+    <p class="note">Stored in extension storage, sent only to api.anthropic.com.</p>
+  </fieldset>
+
+  <fieldset id="gemini-box">
+    <legend>Google Gemini</legend>
+    <label for="gemini-key">API key</label>
+    <input id="gemini-key" type="password" placeholder="AIza..." autocomplete="off" />
+    <p class="note">Get a key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>.</p>
+
+    <label for="gemini-model">Model</label>
+    <input id="gemini-model" type="text" placeholder="gemini-2.5-flash" />
+    <p class="note">Any Gemini model name works, e.g. <code>gemini-2.5-flash</code>, <code>gemini-2.5-pro</code>.
+    Stored in extension storage, sent only to generativelanguage.googleapis.com.</p>
+  </fieldset>
+
+  <fieldset id="ollama-box">
+    <legend>Ollama</legend>
+    <label for="ollama-url">Server URL</label>
+    <input id="ollama-url" type="text" placeholder="http://localhost:11434" />
+
+    <label for="ollama-model">Model</label>
+    <input id="ollama-model" type="text" list="model-list" placeholder="llama3.2" />
+    <datalist id="model-list"></datalist>
+
+    <button type="button" class="secondary" id="test">Test connection &amp; list models</button>
+    <div id="test-result"></div>
+
+    <p class="note"><b>One-time setup:</b> Ollama blocks requests from browser extensions unless you
+    allow their origin. Set <code>OLLAMA_ORIGINS</code> and restart Ollama:</p>
+    <pre>« Windows (PowerShell) »
+setx OLLAMA_ORIGINS "chrome-extension://*"
+# then quit Ollama from the tray and start it again
+
+« macOS / Linux »
+OLLAMA_ORIGINS="chrome-extension://*" ollama serve</pre>
+    <p class="note">Edge extensions also use the <code>chrome-extension://</code> scheme, so that value covers Edge too. <code>"*"</code> also works but allows any website to call your Ollama server.</p>
+  </fieldset>
+
+  <fieldset>
+    <legend>Display</legend>
+    <label style="font-weight:400;">
+      <input type="checkbox" id="compact" />
+      Dot mode — for self-checking practice quizzes, show only a small black dot on
+      the correct option instead of the full panel. Click the dot to see the explanation.
+    </label>
+    <p class="note">Works when the options can be located on the page — either radio/checkbox
+    options (via Scan page) or a labelled A/B/C list you select before clicking Answer.
+    If an option can't be located, it falls back to the panel.</p>
+  </fieldset>
+
+  <button id="save">Save</button><span id="status"></span>
+  <p class="note">Use this extension for studying and practice — not for graded or proctored assessments.</p>
+
+  <script src="options.js"></script>
+</body>
+</html>

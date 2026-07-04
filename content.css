@@ -1,0 +1,87 @@
+#qh-ask-btn {
+  position: absolute;
+  z-index: 2147483647;
+  padding: 4px 12px;
+  font: 600 12px/1.6 system-ui, sans-serif;
+  color: #fff;
+  background: #1a56db;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+#qh-ask-btn:hover {
+  background: #1443ad;
+}
+
+#qh-panel {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  width: 340px;
+  max-height: 60vh;
+  z-index: 2147483647;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  color: #111827;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  font: 14px/1.5 system-ui, sans-serif;
+  overflow: hidden;
+}
+
+#qh-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: #1a56db;
+  color: #fff;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+#qh-panel-head button {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0 2px;
+}
+
+#qh-panel-body {
+  padding: 12px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
+
+#qh-panel-body.qh-loading {
+  opacity: 0.6;
+  font-style: italic;
+}
+
+/* dot mode */
+.qh-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #000000;
+  cursor: pointer;
+  vertical-align: middle;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.2);
+}
+.qh-dot:hover {
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.35);
+}
+.qh-dot-pulse {
+  animation: qh-pulse 0.6s ease-in-out 2;
+}
+@keyframes qh-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.5); }
+}

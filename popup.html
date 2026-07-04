@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    body { font: 13px/1.5 system-ui, sans-serif; width: 240px; padding: 12px; color: #111827; }
+    button { width: 100%; padding: 8px; font-size: 13px; border: none; border-radius: 6px; background: #1a56db; color: #fff; cursor: pointer; }
+    button:hover { background: #1443ad; }
+    p { color: #6b7280; font-size: 12px; margin: 10px 0 0; }
+    a { color: #1a56db; }
+  </style>
+</head>
+<body>
+  <button id="scan">Scan page for a question</button>
+  <p>Or just select any question text on the page and click the <b>Answer</b> button that appears.</p>
+  <p><a href="#" id="opts">Settings (provider, API key, Ollama)…</a></p>
+  <p id="err" style="color:#b91c1c"></p>
+  <script src="popup.js"></script>
+</body>
+</html>
